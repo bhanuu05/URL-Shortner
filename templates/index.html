@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shorten — URL Shortener</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <main class="container">
+    <header class="header">
+      <h1>URL Shortener</h1>
+      <p class="subtitle">Paste any link for an instant short code.</p>
+    </header>
+
+    <form id="shorten-form" class="glass input-bar">
+      <input
+        id="url-input"
+        type="text"
+        placeholder="Paste a long URL..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="btn-primary">Shorten</button>
+    </form>
+
+    <p id="error-box" class="error hidden" role="alert"></p>
+
+    <div id="result-box" class="glass result hidden" aria-live="polite">
+      <div class="result-info">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="result-label">Ready</span>
+        <a id="short-link" class="code-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <button id="copy-btn" class="btn-glass" type="button">Copy</button>
+    </div>
+
+    <section class="glass history">
+      <div class="history-head">
+        <h2>Recent Links</h2>
+      </div>
+      <p id="empty-state" class="empty">No shortened links yet.</p>
+      <table id="links-table" class="hidden">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Destination</th>
+            <th class="num">Clicks</th>
+          </tr>
+        </thead>
+        <tbody id="links-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
